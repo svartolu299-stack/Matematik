@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematik Yardımcısı</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+--bg:#f4f7f4;--card:#fff;--ink:#14261c;--mute:#5a6d62;--line:#d8e2db;--g:#0e6a44;--gi:#fff;--a:#8f1d2c;
+--t1:#f5e5b0;--t1i:#5a4300;--t2:#d5eadd;--t2i:#0a4a2f;--t3:#f0d2d6;--t3i:#6b1520}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+--bg:#0f1812;--card:#18231d;--ink:#e8f0ea;--mute:#9bb0a3;--line:#2a3a31;--g:#4cc38a;--gi:#08150e;--a:#f2a0ab;
+--t1:#3a3115;--t1i:#f0d98a;--t2:#173a2a;--t2i:#a8e0c3;--t3:#3f1a20;--t3i:#f2b8bf}}
+:root[data-theme="dark"]{color-scheme:dark;
+--bg:#0f1812;--card:#18231d;--ink:#e8f0ea;--mute:#9bb0a3;--line:#2a3a31;--g:#4cc38a;--gi:#08150e;--a:#f2a0ab;
+--t1:#3a3115;--t1i:#f0d98a;--t2:#173a2a;--t2i:#a8e0c3;--t3:#3f1a20;--t3i:#f2b8bf}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito',system-ui,sans-serif}
+.w{max-width:560px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:22px;line-height:1.2;margin:0;font-weight:800}
+.sub{color:var(--mute);margin:2px 0 0;font-size:14px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;color:var(--mute);padding:7px 11px;font:700 13px/1 'Nunito',system-ui,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--g);color:var(--gi)}
+.pick{font-size:16px;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{aspect-ratio:1;border:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;cursor:pointer}
+.tile b{font-size:38px;line-height:1;font-weight:800}
+.tile span{font-size:13px;margin-top:4px;font-weight:700}
+.b1{background:var(--t1);color:var(--t1i)}.b2{background:var(--t2);color:var(--t2i)}.b3{background:var(--t3);color:var(--t3i)}
+.back{background:none;border:0;color:var(--g);font:700 15px 'Nunito',system-ui,sans-serif;padding:10px 0 4px;cursor:pointer}
+#gt{margin:0;font-size:26px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:700 15px 'Nunito',system-ui,sans-serif;cursor:pointer}
+.pri{background:var(--g);color:var(--gi);border-color:var(--g);margin-left:auto}
+#pv{height:44px;width:44px;object-fit:cover;border-radius:8px}
+.fig{background:#fff;border-radius:12px;padding:6px;text-align:center;margin:8px 0}
+.fig img{max-width:100%;height:auto}
+.st{padding-left:22px;margin:6px 0}.st li{margin:6px 0}
+.ans{border-left:4px solid var(--a);padding:8px 12px;font-weight:800;font-size:18px;margin-top:6px;background:var(--bg);border-radius:0 12px 12px 0}
+.lab{font-size:13px;color:var(--mute);font-weight:700;margin:10px 0 0}
+#hs{margin-top:16px}
+.hq{display:block;width:100%;text-align:left;margin-top:8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div><h1 id="ti"></h1><p class="sub" id="su"></p></div>
+<div class="lang" id="lg"><button type="button" data-l="tk">TM</button><button type="button" data-l="ru">RU</button><button type="button" data-l="tr">TR</button></div>
+</header>
+<main id="home">
+<h2 class="pick" data-i="pick"></h2>
+<div class="grid" id="gr"></div>
+<p class="lab" style="margin-top:18px" data-i="note"></p>
+</main>
+<main id="gv" hidden>
+<button type="button" class="back" id="bk"></button>
+<h2 id="gt"></h2>
+<div class="card">
+<textarea id="q"></textarea>
+<div class="row">
+<button type="button" class="btn" id="pb" data-i="photo"></button>
+<input type="file" id="f" accept="image/*" hidden>
+<img id="pv" alt="" hidden>
+<button type="button" class="btn" id="rm" hidden aria-label="×">×</button>
+<button type="button" class="btn pri" id="go"></button>
+</div>
+</div>
+<div id="out" aria-live="polite"></div>
+<div id="hs"></div>
+</main>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const L={
+tk:{title:'Matematika kömekçi',sub:'1–12-nji synp · algebra we geometriýa',pick:'Synp saýlaň',cls:'synp',back:'Synplar',ph:'Meseläni ýa-da mysaly ýazyň…',photo:'Surat goş',solve:'Çöz',stop:'Bes et',busy:'Çözülýär…',read:'Okalan mesele',steps:'Çözülişi',ans:'Jogap',hist:'Soňky meseleler',goto:'Geç',note:'Çözüwleri Claude taýýarlaýar. Möhüm ýerlerde kitap bilen deňeşdiriň.',empty:'Mesele ýazyň ýa-da surat goşuň.',noai:'Hyzmat wagtlaýyn elýeterli däl.',rate:'Köp haýyş ugradyldy. Birazdan gaýtadan synanyşyň.',img:'Surat okalmady. Başga surat saýlaň.',fail:'Çözüp bolmady. Gaýtadan synanyşyň.'},
+ru:{title:'Математический помощник',sub:'1–12 классы · алгебра и геометрия',pick:'Выберите класс',cls:'класс',back:'Классы',ph:'Напишите задачу или пример…',photo:'Добавить фото',solve:'Решить',stop:'Отмена',busy:'Решаю…',read:'Распознанная задача',steps:'Решение',ans:'Ответ',hist:'Недавние задачи',goto:'Перейти',note:'Решения готовит Claude. Важное сверяйте с учебником.',empty:'Напишите задачу или добавьте фото.',noai:'Сервис временно недоступен.',rate:'Слишком много запросов. Попробуйте чуть позже.',img:'Не удалось прочитать фото. Выберите другое.',fail:'Не удалось решить. Попробуйте ещё раз.'},
+tr:{title:'Matematik Yardımcısı',sub:'1–12. sınıf · cebir ve geometri',pick:'Sınıf seçin',cls:'sınıf',back:'Sınıflar',ph:'Soruyu veya problemi yazın…',photo:'Fotoğraf ekle',solve:'Çöz',stop:'Vazgeç',busy:'Çözülüyor…',read:'Okunan soru',steps:'Çözüm adımları',ans:'Cevap',hist:'Son sorular',goto:'Git',note:'Çözümleri Claude hazırlar. Önemli yerlerde kitapla karşılaştırın.',empty:'Bir soru yazın veya fotoğraf ekleyin.',noai:'Servis şu an kullanılamıyor.',rate:'Çok fazla istek gönderildi. Biraz sonra tekrar deneyin.',img:'Fotoğraf okunamadı. Başka bir fotoğraf seçin.',fail:'Çözülemedi. Tekrar deneyin.'}};
+const SUF=['nji','nji','nji','nji','nji','njy','nji','nji','njy','njy','nji','nji'];
+let lang='tr',g=0,file=null,ctl=null;const hist={};
+try{lang=localStorage.getItem('lang')||lang}catch(e){}
+if(!L[lang])lang='tr';
+const t=k=>L[lang][k];
+const gl=n=>lang==='tk'?n+'-'+SUF[n-1]+' synp':lang==='ru'?n+' класс':n+'. sınıf';
+const h=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+function setBusy(){$('go').textContent=ctl?t('stop'):t('solve')}
+function setLang(l){
+lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+document.documentElement.lang=l;document.title=t('title');
+$('ti').textContent=t('title');$('su').textContent=t('sub');
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+$('q').placeholder=t('ph');$('bk').textContent='← '+t('back');setBusy();
+document.querySelectorAll('#lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+document.querySelectorAll('.tile span').forEach(s=>s.textContent=t('cls'));
+if(g){$('gt').textContent=gl(g);renderHist()}}
+for(let n=1;n<=12;n++){const b=h('button',null,'tile b'+(n<5?1:n<10?2:3));b.type='button';b.innerHTML='<b>'+n+'</b><span></span>';b.onclick=()=>openG(n);$('gr').append(b)}
+function clearFile(){file=null;$('f').value='';$('pv').hidden=$('rm').hidden=true}
+function openG(n,txt){
+if(ctl)ctl.abort();
+g=n;$('home').hidden=true;$('gv').hidden=false;$('gt').textContent=gl(n);
+$('q').value=txt||'';clearFile();$('out').replaceChildren();renderHist();scrollTo(0,0)}
+$('bk').onclick=()=>{if(ctl)ctl.abort();g=0;$('gv').hidden=true;$('home').hidden=false}
+document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('pb').onclick=()=>$('f').click();
+$('f').onchange=e=>{file=e.target.files[0]||null;if(file)$('pv').src=URL.createObjectURL(file);$('pv').hidden=$('rm').hidden=!file};
+$('rm').onclick=clearFile;
+$('go').onclick=()=>solve();
+function msg(s){$('out').replaceChildren(h('div',s,'card'))}
+function renderHist(){
+const a=hist[g]||[],b=$('hs');b.replaceChildren();if(!a.length)return;
+b.append(h('p',t('hist'),'lab'));
+a.forEach(x=>{const k=h('button',x.q,'btn hq');k.type='button';k.onclick=()=>{$('q').value=x.q;show(x.r)};b.append(k)})}
+function show(r){
+const box=$('out');box.replaceChildren();const c=h('div',null,'card');box.append(c);
+if(!r.ok){
+c.append(h('p',String(r.answer||t('fail'))));
+const n=+r.grade;
+if(n>=1&&n<=12&&n!==g){const b=h('button',t('goto')+': '+gl(n),'btn');b.type='button';const q=String(r.text||$('q').value);b.onclick=()=>openG(n,q);c.append(b)}
+return}
+if(r.text)c.append(h('p',t('read'),'lab'),h('p',String(r.text)));
+if(typeof r.svg==='string'&&/^\s*<svg[\s>]/i.test(r.svg)&&r.svg.length<20000){
+let s=r.svg;if(!/xmlns=/.test(s))s=s.replace(/<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');
+const d=h('div',null,'fig'),i=new Image();i.alt='';i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);d.append(i);c.append(d)}
+const st=Array.isArray(r.steps)?r.steps:[];
+if(st.length){c.append(h('p',t('steps'),'lab'));const ol=h('ol',null,'st');st.forEach(x=>ol.append(h('li',String(x))));c.append(ol)}
+if(r.answer)c.append(h('p',t('ans'),'lab'),h('div',String(r.answer),'ans'))}
+function toB64(f){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85).split(',')[1])};im.onerror=()=>no({code:'image_rejected'});im.src=u})}
+async function callApi(q,signal){
+const image=file?await toB64(file):null;
+let r;
+try{r=await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({grade:g,lang,text:q,image}),signal})}
+catch(e){throw{code:e.name==='AbortError'?'cancelled':'upstream_error'}}
+if(r.ok)return r.json();
+throw{code:r.status===429?'rate_limited':r.status===413||r.status===422?'image_rejected':r.status===503?'sampling_disabled':'upstream_error'}}
+async function solve(){
+if(ctl){ctl.abort();return}
+const q=$('q').value.trim();
+if(!q&&!file)return msg(t('empty'));
+const my=g;ctl=new AbortController();setBusy();
+$('out').replaceChildren(h('p',t('busy'),'lab'));
+try{
+const r=await callApi(q,ctl.signal);
+if(!r||typeof r!=='object')throw{};
+if(my!==g)return;
+show(r);
+if(r.ok!==false){const a=hist[my]=hist[my]||[];a.unshift({q:String(r.text||q).slice(0,200),r});a.length=Math.min(a.length,8);renderHist()}
+}catch(e){
+const c=e&&e.code;
+if(c==='cancelled')$('out').replaceChildren();
+else msg(t(c==='rate_limited'?'rate':c==='image_rejected'?'img':['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','images_unavailable'].includes(c)?'noai':'fail'))
+}finally{ctl=null;setBusy()}}
+setLang(lang);
+</script>
+</body>
+</html>
